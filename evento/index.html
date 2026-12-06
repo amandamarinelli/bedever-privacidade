@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Evento no BEDEVER</title>
+  <meta property="og:title" content="Evento no BEDEVER">
+  <meta property="og:description" content="Abra o evento no app e participe com a galera.">
+  <style>
+    body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: #070407; color: #fdfdf9; text-align: center; padding: 64px 24px; line-height: 1.5; }
+    a.botao { display: inline-block; margin-top: 24px; padding: 15px 28px; border-radius: 999px; background: #9642f8; color: #fdfdf9; font-weight: bold; text-decoration: none; }
+    p.nota { color: #a3a39d; font-size: 14px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1>BEDEVER</h1>
+  <p id="texto">Você recebeu um convite para um evento.</p>
+  <a class="botao" id="abrir" hidden>Abrir no app</a>
+  <p class="nota">O botão funciona no iPhone com o BEDEVER instalado.</p>
+  <script>
+    var id = new URLSearchParams(location.search).get('id') || '';
+    // Só aceita um identificador de evento, para o link não levar a outro lugar.
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      var botao = document.getElementById('abrir');
+      botao.href = 'com.bedever://open/projects/' + id;
+      botao.hidden = false;
+    } else {
+      document.getElementById('texto').textContent = 'Este link de evento está incompleto.';
+    }
+  </script>
+</body>
+</html>
